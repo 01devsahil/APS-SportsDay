@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambition Public School - Sports Registration</title>
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --bg-card: rgba(2, 6, 23, 0.85);
+            --primary: #2563eb; 
+            --accent: #facc15; 
+            --text-main: #f9fafb;
+            --text-sec: #9ca3af;
+            --input-bg: #0f172a;
+            --border-glow: 0 0 15px rgba(37, 99, 235, 0.4);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body {
+            background: radial-gradient(circle at 10% 20%, #1e1b4b 0%, #020617 90%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; padding: 20px;
+        }
+        .container { width: 100%; max-width: 900px; margin-bottom: 40px; }
+        .form-card {
+            background: var(--bg-card); border: 1px solid var(--accent); border-radius: 20px; padding: 40px;
+            box-shadow: var(--border-glow), 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px);
+        }
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { font-size: 2rem; color: var(--text-main); margin-bottom: 5px; text-shadow: 0 0 10px rgba(250, 204, 21, 0.3); }
+        h2 { font-size: 1.2rem; color: var(--primary); font-weight: 400; }
+        .note { font-size: 0.9rem; color: var(--accent); margin-top: 10px; font-style: italic; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: 1 / -1; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-size: 0.9rem; font-weight: 600; color: var(--text-sec); }
+        input, select, textarea {
+            background: var(--input-bg); border: 1px solid #334155; color: white; padding: 12px 15px; border-radius: 8px; font-size: 1rem; outline: none;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(250, 204, 21, 0.2); }
+        .sports-section { margin: 30px 0; }
+        .section-title { color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 20px; font-size: 1.2rem; }
+        .sports-grid { display: flex; flex-wrap: wrap; gap: 15px; }
+        .sport-pill input { display: none; }
+        .sport-pill span {
+            display: inline-block; background: var(--input-bg); padding: 10px 20px; border-radius: 50px; border: 1px solid #334155; transition: all 0.25s ease; cursor: pointer;
+        }
+        .sport-pill:hover span { background: #1e293b; transform: translateY(-2px); border-color: var(--primary); }
+        .sport-pill input:checked + span {
+            background: linear-gradient(135deg, var(--primary), #1d4ed8); border-color: var(--accent); color: white; box-shadow: 0 0 15px rgba(37, 99, 235, 0.6); font-weight: bold;
+        }
+        .warning-msg { color: #ef4444; font-size: 0.85rem; margin-top: 10px; display: none; }
+        .submit-btn {
+            width: 100%; padding: 16px; background: linear-gradient(90deg, var(--primary), var(--accent)); border: none; border-radius: 10px; color: #000; font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-top: 20px; text-transform: uppercase;
+        }
+        .submit-btn:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(250, 204, 21, 0.5); }
+        .declaration { display: flex; align-items: center; gap: 10px; margin: 20px 0; color: var(--text-sec); font-size: 0.9rem; }
+        footer { margin-top: auto; text-align: center; padding: 20px; color: #64748b; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); width: 100%; }
+        footer a { color: var(--primary); text-decoration: none; }
+        #result-area { text-align: center; margin-top: 20px; font-weight: bold; }
+        .error { color: #f87171; background: rgba(255,0,0,0.1); padding: 10px; border-radius: 5px; margin-top: 10px; }
+        .success { color: #4ade80; }
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .form-card { padding: 20px; } h1 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <header>
+                <h1>Ambition Public School Sports Registration Form</h1>
+                <h2>Sports Meet – 25 & 26 December</h2>
+                <p class="note">Fill the form carefully. You can choose MAXIMUM 2 sports only.</p>
+            </header>
+
+            <form id="regForm">
+                <div class="form-grid">
+                    <div class="form-group"><label>Full Name</label><input type="text" name="fullName" placeholder="Enter Full Name" required></div>
+                    <div class="form-group"><label>Age</label><input type="number" name="age" placeholder="e.g. 15" required></div>
+                    <div class="form-group"><label>Gender</label><select name="gender"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+                    <div class="form-group"><label>Contact Number</label><input type="tel" name="contact" placeholder="10-digit Mobile" required></div>
+                    <div class="form-group full-width"><label>Email Address</label><input type="email" name="email" placeholder="student@example.com"></div>
+                    <div class="form-group full-width"><label>Full Address</label><textarea name="address" rows="2" placeholder="House No, Street, City"></textarea></div>
+                    <div class="form-group"><label>Where are you from?</label><select name="whereFrom" id="whereFrom" required><option value="APS School Student">APS School Student</option><option value="Classes">Classes</option><option value="Outside Participant">Outside Participant</option></select></div>
+                    <div class="form-group"><label>Class / Grade</label><select name="classGrade"><option value="">Select Class...</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4">Class 4</option><option value="Class 5">Class 5</option><option value="Class 6">Class 6</option><option value="Class 7">Class 7</option><option value="Class 8">Class 8</option><option value="Class 9">Class 9</option><option value="Class 10">Class 10</option><option value="Class 11">Class 11</option><option value="Class 12">Class 12</option></select></div>
+                    <div class="form-group full-width"><label>School / Institute Name</label><input type="text" name="schoolName" placeholder="If outside, enter school name"></div>
+                </div>
+
+                <div class="sports-section">
+                    <h3 class="section-title">Sports Selection (Choose up to 2)</h3>
+                    <div class="sports-grid">
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Chess"><span>Chess</span></label>
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Carrom"><span>Carrom</span></label>
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Cycling"><span>Cycling</span></label>
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Running"><span>Running</span></label>
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Badminton"><span>Badminton</span></label>
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Kho kho"><span>Kho kho</span></label>
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Hula hoop"><span>Hula hoop</span></label>
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Skipping"><span>Skipping</span></label>
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Spoon marble"><span>Spoon marble</span></label>
+                        <label class="sport-pill"><input type="checkbox" name="sport" value="Kabbadi"><span>Kabbadi</span></label>
+                    </div>
+                    <div class="warning-msg" id="sportWarning">You can select a maximum of 2 sports only.</div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group"><label>Parent/Guardian Name</label><input type="text" name="parentName"></div>
+                    <div class="form-group"><label>Parent Contact</label><input type="tel" name="parentContact"></div>
+                </div>
+
+                <div class="declaration">
+                    <input type="checkbox" required id="declare">
+                    <label for="declare">I confirm that the above information is correct.</label>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Submit Registration</button>
+                <div id="result-area"></div>
+            </form>
+        </div>
+    </div>
+
+    <footer>Developed By : <a href="https://wa.me/917888211634" target="_blank">Developer Sahil</a></footer>
+
+    <script>
+        const checkboxes = document.querySelectorAll('input[name="sport"]');
+        const warning = document.getElementById('sportWarning');
+        checkboxes.forEach(chk => {
+            chk.addEventListener('change', () => {
+                const selected = document.querySelectorAll('input[name="sport"]:checked');
+                if (selected.length > 2) { chk.checked = false; warning.style.display = 'block'; } 
+                else { warning.style.display = 'none'; }
+            });
+        });
+
+        // === URL UPDATE: Successfully inserted your Deployment URL ===
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyQvkaNkSQmYL2dUImxXHPbsOt70QhWVq2DaxmdGtwqddvpNj1ByRv61j7EuzNDvfbx7g/exec';
+
+        const form = document.getElementById('regForm');
+        const resultArea = document.getElementById('result-area');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+
+            const selectedSports = Array.from(document.querySelectorAll('input[name="sport"]:checked')).map(el => el.value);
+            if (selectedSports.length > 2) { alert("Max 2 sports allowed."); return; }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Processing...";
+            resultArea.innerHTML = "Connecting to server...";
+
+            const formData = new FormData(form);
+            formData.set('sport1', selectedSports[0] || "None");
+            formData.set('sport2', selectedSports[1] || "None");
+            const data = {};
+            formData.forEach((value, key) => data[key] = value);
+
+            fetch(scriptURL, {
+                method: 'POST',
+                body: JSON.stringify(data),
+                // IMPORTANT: 'credentials: omit' is crucial for "Anyone" access scripts to avoid CORS errors
+                mode: 'cors',
+                credentials: 'omit',
+                redirect: 'follow',
+                headers: {
+                    "Content-Type": "text/plain",
+                },
+            })
+            .then(response => response.text())
+            .then(text => {
+                console.log("Raw Response:", text);
+                try {
+                    const json = JSON.parse(text);
+                    if(json.status === 'success') {
+                        resultArea.innerHTML = `<div class="success" style="padding:15px; border:1px solid #4ade80; border-radius:10px; background:#064e3b;">✅ SUCCESS! Pass ID: ${json.passId}<br><br><a href="${json.pdfUrl}" target="_blank" style="background:#facc15; color:black; padding:8px 15px; text-decoration:none; border-radius:5px; font-weight:bold;">Download PDF Pass</a></div>`;
+                        form.reset();
+                    } else {
+                        throw new Error(json.message);
+                    }
+                } catch (e) {
+                    resultArea.innerHTML = `<div class="error">❌ Server Error: ${text.substring(0, 100)}...</div>`;
+                }
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit Registration";
+            })
+            .catch(error => {
+                resultArea.innerHTML = `<div class="error">❌ Network Error. Please ensure the script is deployed as 'Anyone'.</div>`;
+                console.error(error);
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit Registration";
+            });
+        });
+    </script>
+</body>
+</html>
